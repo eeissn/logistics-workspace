@@ -469,6 +469,9 @@ def registry_views(page, number, order_a, mobile):
     def theme(value):
         click_workspace_action(page, "#settings", mobile)
         expect(settings.locator("#settings-account")).to_have_text("first@example.test")
+        legacy = settings.locator('#theme').locator('xpath=ancestor::details[1]')
+        if legacy.get_attribute('open') is None:
+            legacy.locator(':scope > summary').click()
         settings.locator("#theme").select_option(value)
         expect(page.locator("html")).to_have_attribute("data-theme", value)
         if value == "sand":

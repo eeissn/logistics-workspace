@@ -281,8 +281,12 @@
     <div class="display-settings">
       <section data-settings-panel="appearance" class="settings-panel">
         <div class="theme-preview" id="theme-preview" aria-label="Предпросмотр оформления"></div>
-        <label>Внешний вид<select id="theme"></select></label>
-        <label id="violet-palette-setting" hidden>Палитра фона и таблицы<select id="violet-palette"></select></label>
+        <label>Цветовое решение Sputnik<select id="sputnik-palette"></select></label>
+        <p class="quiet">Одна компоновка, десять палитр из ваших референсов.</p>
+        <details><summary>Прежнее оформление (совместимость)</summary>
+          <label>Прежняя тема<select id="theme"></select></label>
+          <label id="violet-palette-setting" hidden>Палитра фона и таблицы<select id="violet-palette"></select></label>
+        </details>
         <div class="accent-settings">
           <label for="accent-color">Цвет акцента</label>
           <input id="accent-color" type="color" value="#6035c6">

@@ -1,3 +1,11 @@
+# Исправлен выбор десяти палитр · 30.11.2026
+
+- Владелец уточнил: нужны выбираемые цветовые решения всех10фото при одной компоновке Sputnik, а не единая палитра со смысловыми цветами. Первоначальная трактовкаcf90неполная. Добавлен независимый sputnikPalette в displaypreferences и src/sputnik-palettes.mjs: Paper/Stone/Slate/Graphite/Indigo/Sky/Coral/Amber/Sage/Crimson; Graphite тёмный. Палитры меняют фон/поверхности/текст/primary, не только accent.
+- В settings10карточек+select «Цветовое решение Sputnik». Старые темы спрятаны в closed details совместимости, не удалены; старые/customaccent/statusцвета не сбрасываются. Выбор палитры включаетSputnik и сохраняет текущийlayout. Хранится в прежнемdisplayKey, invalidpalette→paper. Модуль данных/токенов не импортирует UI/registry, циклов нет. Rootinlinepaletteaccenttext/hover соблюдают приоритетcustomaccent.
+- 121JS/buildOK, новый backend.sputnik_palette_browser проверил10dropdown/card, persistenceпослеreload/unchangedcompact/nooverflow вChromium/WebKit. Снимки desktopGraphite/mobileCoral просмотрены (visualizations/.../palette-options-20261130). Перваясъёмка во времяanimation выгляделапрозрачной, финальные browsercontexts reduced_motion и корректные снимки. Серверные функции в этом уточнении не менялись, повторные93backendне заявляются. deslop отсутствует как отмечено ранее.
+- Уже обновлена отдельная сборка локальногостенда palette-preview-20261130/frontend, процесс18792/execsession91634 слушает https://127.0.0.1:8445/ (проверять доступностьпосле возобновления). Два учебныхаккаунта из demo, никакихproduction/SSH/реальныхданных. Пользователю обновить страницу и открытьНастройки→Оформление.
+- Следующийшаг: пользовательскаяприёмкапалитр. Полныйрелизпоотдельномуразрешению; текущийproductionне менялся. При следующем запуске общегоbrowser_smoke учтён collapsedlegacydetails для прежнихтем.
+
 # Палитра, сохранение входа и отчёт · 30.11.2026
 
 - Новое поручение владельца: нынешняякомпоновкаSputnik+палитра10фото; постоянныйповторныйвход; копированиеномеров/маржи за месяц дляExcel. Ветка codex/palette-session-report-20261130 отf7686c3. Production/SSH/main/аккаунты/БД не менялись, релизновогокодане разрешён. Прежняяучебнаязадачазавершена и не продолжается.

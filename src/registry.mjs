@@ -1,3 +1,4 @@
+import { safeSputnikPalette } from './sputnik-palettes.mjs';
 import { dateRange, etrnStatus, scheduledToday, tripStatus } from './domain.mjs';
 
 export const columnKeys = ['number','date','customer','carrier','route',
@@ -40,6 +41,7 @@ export function readDisplayPreferences() {
   try {
     const saved = JSON.parse(globalThis.localStorage.getItem(displayKey));
     return {
+      sputnikPalette: safeSputnikPalette(saved?.sputnikPalette),
       theme: Object.hasOwn(themeLabels, saved?.theme) ? saved.theme : 'sputnik',
       layout: Object.hasOwn(layoutLabels, saved?.layout) ? saved.layout : saved?.theme === 'sand' ? 'split' : 'table',
       columnOrder:safeColumnOrder(saved?.columnOrder),
@@ -49,7 +51,7 @@ export function readDisplayPreferences() {
         .map(theme => [theme, saved.accents[theme]])),
     };
   } catch {
-    return {theme:'sputnik', layout:'table', violetPalette:'violet', accents:{}, columnOrder:[...columnKeys]};
+    return {sputnikPalette:'paper', theme:'sputnik', layout:'table', violetPalette:'violet', accents:{}, columnOrder:[...columnKeys]};
   }
 }
 

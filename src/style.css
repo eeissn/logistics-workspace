@@ -4,8 +4,8 @@
   --canvas: #fff; --paper: #fff; --ink: #191a20; --muted: #565864; --line: #e3e4e9;
   --surface: #f5f6f7; --hover: #eef0f2; --theme-accent: #27313e;
   --accent: var(--custom-accent, var(--theme-accent));
-  --accent-text: var(--custom-accent-text, #fff);
-  --accent-hover: var(--custom-accent-hover, color-mix(in srgb, var(--accent), #000 10%));
+  --accent-text: var(--custom-accent-text, var(--palette-accent-text, #fff));
+  --accent-hover: var(--custom-accent-hover, var(--palette-accent-hover, color-mix(in srgb, var(--accent), #000 10%)));
   --nav-active: #e6e9ed; --theme-outline: #465568; --outline: var(--custom-focus, var(--theme-outline));
   --control-radius: 8px; --panel-radius: 10px; --card-space: .72rem;
   --shadow: 0 2px 6px #16172b08;

@@ -1,3 +1,4 @@
+import { sputnikPalettes, applySputnikPalette } from './sputnik-palettes.mjs';
 import { monthlyMarginTsv } from './report-clipboard.mjs';
 import './style.css';
 import { updates } from './updates.mjs';
@@ -1140,6 +1141,8 @@ function applyDisplay() {
   }
   $('violet-palette-setting').hidden = display.theme !== 'violet';
   $('violet-palette').value = display.violetPalette;
+  applySputnikPalette(root, display.sputnikPalette, display.theme === 'sputnik');
+  $('sputnik-palette').value = display.sputnikPalette;
   applyAccent();
   $('theme').value = display.theme;
   $('layout').value = display.layout;
@@ -1147,18 +1150,20 @@ function applyDisplay() {
   $('status-palette').hidden = display.theme === 'sand';
   const preview = $('theme-preview');
   preview.replaceChildren();
-  for (const [id,title] of Object.entries(themeLabels)) {
-    const button = action(null, () => setDisplay('theme',id), 'theme-swatch');
-    button.dataset.swatch = id;
-    button.setAttribute('aria-pressed',String(display.theme === id));
-    button.append(node('span',null,'swatch-bars'),node('strong',title));
+  for (const [id,palette] of Object.entries(sputnikPalettes)) {
+    const button = action(null, () => chooseSputnikPalette(id), 'theme-swatch');
+    button.dataset.palette = id;
+    button.setAttribute('aria-pressed',String(display.theme === 'sputnik' && display.sputnikPalette === id));
+    const bars=node('span',null,'swatch-bars');
+    bars.setAttribute('style', `background:linear-gradient(90deg,${palette.surface} 0 30%,${palette.canvas} 30% 72%,${palette.accent} 72%)`);
+    button.append(bars,node('strong',palette.name));
     preview.append(button);
   }
 }
 
 function applyAccent() {
   const accent = display.accents[display.theme];
-  $('accent-color').value = accent ?? defaultAccents[display.theme];
+  $('accent-color').value = accent ?? (display.theme === 'sputnik' ? sputnikPalettes[display.sputnikPalette].accent : defaultAccents[display.theme]);
   $('reset-accent').disabled = !accent;
   const root = document.documentElement;
   if (!root) return;
@@ -1263,6 +1268,20 @@ $('period-reset').addEventListener('click', () => {
   render();
 });
 
+function chooseSputnikPalette(value) {
+  display.theme = 'sputnik';
+  display.sputnikPalette = value;
+  applyDisplay();
+  saveDisplay();
+  render();
+}
+for (const [value,palette] of Object.entries(sputnikPalettes)) {
+  const option=node('option',palette.name);
+  option.value=value;
+  $('sputnik-palette').append(option);
+}
+$('sputnik-palette').addEventListener('change',event => chooseSputnikPalette(event.currentTarget.value));
+
 for (const [value, label] of Object.entries(violetPalettes)) {
   const option = node('option', label);
   option.value = value;
@@ -1343,6 +1362,7 @@ $('notify-sync-errors').addEventListener('change',setSyncNotifications);
 $('reset-appearance').addEventListener('click', () => {
   // Reset only visual preferences; keep orders, accounts and user-created views.
   display.theme='sputnik';
+  display.sputnikPalette='paper';
   display.violetPalette='violet';
   display.accents={};
   display.statusColors={};
