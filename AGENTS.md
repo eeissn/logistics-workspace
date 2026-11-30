@@ -234,3 +234,11 @@ When blocked on one independent task, continue other safe and authorized tasks w
 - Не передавать секреты, рабочие базы и персональные документы в задачи агентов. Все ограничения production распространяются на каждого агента.
 - Проверять выводы агентов по коду и результатам тестов. При недоступности инструментов делегирования продолжать самостоятельно и честно указать ограничение.
 - Не запускать отдельный codex exec параллельно с агентом, который уже меняет это же рабочее дерево. Не обещать фоновое выполнение или автоматическое возобновление, если они не настроены и не проверены.
+
+## Code structure review with deslop-please
+
+- Run [`deslop-please`](https://github.com/deterministic-machines/deslop-please) to check for sloppy code structure.
+- Errors flagged by `deslop-please` must be fixed from first principles, don't do mechanical moves to hide them.
+  - `module-cycle` & `tangle`: what is the indented layer of abstraction? Which module should be at which layer?
+  - `field-leak` & `shallow-module`: Why we have these fields/functions at all? What are the patterns of use? Can they be hidden behind a narrow interface? Don't fix each leak one at a time, fix them holistically.
+  - Draw a diagram to help user understand the before and proposed after structure.
