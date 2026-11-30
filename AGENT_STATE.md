@@ -1,3 +1,11 @@
+# Спокойные палитры и контраст состояний исправлены · 30.11.2026
+
+- Владелец указал на чрезмерную яркостьblue/red/yellow и невидимыйGraphitehover/даты, попросил изучитьсовременныйдизайн. Прочитана открытая глава RefactoringUI, M3accessibletheming,WCAG1.4.3; не заявляетсячтениеплатнойкнигицеликом. Разбор/ссылки/диаграммы: docs/PALETTE_COMFORT_AUDIT_20261130.md.
+- Причины: palettehelperне назначалhover, оставаясьсветлым; route-windowhardcode#353741; semanticfg/bgнесогласованы; цветныеink/mutedиAmberяркийsurface. Теперьвсеstate/semanticпары принадлежатsputnikPaletteTokens; CSSсуществующиеправилапотребляюттокены/fallback. Graphitehoverdark, selectionконтрастный,nativecontrolscolorschemedark. Indigo/Sky/Coral/Amber/Crimson нейтрализованыпооттенкам, большиеплощади спокойные, компоновка/10выборов/customsettingsсохранены.
+- Проверено122JS/build/16backend; Chromium+WebKit10palettes×4layouts/reload/nooverflow. Втабличныхстроках60наборовrealcomputedcontrast (normal/hover/focus), весьвидимыйтекст, минимальный4.9625:1. Stoneфинансовыйaccent3.38найден/исправлен. РеальныйGraphite::selectionfg/bgподтверждён. Пятьregistryснимковнаengine, просмотреныGraphite/Amber/Indigo; папка visualizations/.../palette-calm-20261130, jsonизмеренийрядом. Первоначальныйтестhoverзаmodalнепрошёл, исправленсценарий:закрытьmodal→проверитьреестр,конечныйпрогонpass.
+- Обновленаисключительнолокальнаяfrontendсборкастенда8445; серверпрежний18792. Production/SSH/реальныеданные/SQLiteненужныине менялись. Новыеlegacyfallbackсохранены, серверныйкодне менялся. deslopвсёещёне установлен, успешныйзапускне заявлять.
+- Следующее: пользовательобновляет https://127.0.0.1:8445/ иоцениваетспокойныеварианты, особенноGraphitehover+дату; это не обещаниеустраненияутомленияинеWCAGсертификация. Релизотдельнымсогласием; старыеOPS/Googleзадачине возобновлять.
+
 # Исправлен выбор десяти палитр · 30.11.2026
 
 - Владелец уточнил: нужны выбираемые цветовые решения всех10фото при одной компоновке Sputnik, а не единая палитра со смысловыми цветами. Первоначальная трактовкаcf90неполная. Добавлен независимый sputnikPalette в displaypreferences и src/sputnik-palettes.mjs: Paper/Stone/Slate/Graphite/Indigo/Sky/Coral/Amber/Sage/Crimson; Graphite тёмный. Палитры меняют фон/поверхности/текст/primary, не только accent.
