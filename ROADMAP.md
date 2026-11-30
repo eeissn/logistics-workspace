@@ -3,6 +3,12 @@
 ## Актуальная карта приоритетов и фактического состояния · 20.11.2026
 
 
+**Выпуск30.11 — разрешён, установщик подготовлен:**
+
+- [x] Сверена фактическаясервернаяверсияпоSSHвыводувладельца: `ec9c2c62da3a63e514ab344603ac09f20642cf7f`, active2, единственныйuntracked`dist-previous-7405/`. ИсправлениеPDFизэтойверсиисохраненовновомкандидате;каталогне трогается.
+- [x] НовыйрелизныйSHA`571cea083151e1d87c0b153612baea4499f82c99`, [CI46416166770 success](https://github.com/eeissn/logistics-workspace/actions/runs/46416166770),124JS/build/Chromium+WebKit. Установщик/проверки/откатготовы вvisualizations/.../release-571cea0;sudo/SSHпароли вводитвладелецлокально. Новаясхема/Google/SSH/Nginxизмененияне требуются.
+- [ ] Установка и независимаяпослерелизнаяпроверка: ждёмзапуск`install-release.cmd`владельцем. ПокаНЕ выпущено,нипередачинаVPS,ниproductionизмененийэтогокандидатанебыло.
+
 **Актуальная коррекция30.11 — спокойные цвета и контраст:**
 
 - [x] Нейтрализованы яркиеblue/red/yellowпалитры; Graphitehover/selection/focus/даты исправлены полными парными токенами. Все10вариантов икомпоновкасохранены. Источники/анализ: `docs/PALETTE_COMFORT_AUDIT_20261130.md`.
@@ -50,7 +56,7 @@
 ### Установленная версия и доказательства
 
 - Рабочий сайт: https://logistics-sputnik.duckdns.org/.
-- Production SHA: `0db1a887271acd3d183954e11b04f375f6835dbb`, [релиз v2026.11.21](https://github.com/eeissn/logistics-workspace/releases/tag/v2026.11.21). Прежний `1de5798` сохранён для отката.
+- Фактический Production SHA по выводу владельца30.11: `ec9c2c62da3a63e514ab344603ac09f20642cf7f` (PDF-исправление поверх прежнего кода). Ранее оформленный [релиз v2026.11.21](https://github.com/eeissn/logistics-workspace/releases/tag/v2026.11.21) закреплён на `0db1a88`; это не текущийHEAD. Новый571пока не установлен.
 - Полный CI выпущенного SHA: [44875479709](https://github.com/eeissn/logistics-workspace/actions/runs/44875479709) — success. Текущий патч: [PR50](https://github.com/eeissn/logistics-workspace/pull/50); merge/main не менялись. Документирующие последующие коммиты не являются установленным SHA.
 - Рабочая ветка `codex/workspace-followup-20261119`, [PR #49](https://github.com/eeissn/logistics-workspace/pull/49) в `feature/two-user-sync`. Ветка содержит последующие изменения, которые не установлены на VPS. Main и PR не объединялись.
 - Последняя подтверждённая локальная проверка ветки: 84 Python-теста (1 ожидаемый Windows skip), 112 JS-тестов, Vite build, полный Chromium/WebKit. Это результаты предыдущего функционального блока, а не новый прогон при редактировании этой карты.
