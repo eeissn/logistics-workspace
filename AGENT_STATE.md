@@ -1,3 +1,10 @@
+# Сверка установленного ec9c2c6 · 30.11.2026
+
+- Владелец read-only SSH подтвердил HEADec9c2c62da3a63e514ab344603ac09f20642cf7f, trackedclean; единственныйuntracked dist-previous-7405/; обе службыactive; indexSHA1d6be08a7f99bb1f9f3c22588b342c6d6eef2ac4c67ec56df6b2635bc13dd8d7. Правильныйkeypathпри ручнойкоманде опятьискажён, входпоSSHpassword; паролейвчатенет.
+- GitHubкоммит загружен и сравнен: послеобщего5a7e241 пятькоммитовPDFpassportwrapfix иtests. Source src/import.mjs взят ИДЕНТИЧНО установленномуec9 (неоткатывать); тестыобёрнутойстроки сохранены, добавленныеидентификаторывfixturesзамененынаявноучебные. npm124testsPASS, diffcheckOK. Остальныеизмененияservervs0db — ужеизвестныйfaviconhotfix/docs, наши806содержатих.
+- Релиз806не запускать: нужен новыйкандидат с сохранённымPDFfix. СтарыйVPSdist-previous-7405/ не удалять/непереносить. DeploypreflightразрешаетТОЛЬКО этотожидаемыйuntrackedкаталог,прочиегрязныеизмененияотклоняет; baseHEADec9/index1d6.
+- ДлянеинтерактивногоSSHдоступа пока нет. Подготовить локальный .cmd installer: единыйscpнауникальныеимена(bundle/tar/script),затемssh-t сremotehashgates/fetch/sudo. ПользовательзапускаетнаПКи вводитkeyphrase/SSH/sudopasswordтольковтерминале. Не менятьSSH/agentнастройки. Послеuserлогов независимоHTTP/assetпроверки.
+
 # Релиз806ab49 разрешён; требуется доступ и сверка VPS · 30.11.2026
 
 - Владелец принял спокойныепалитры и прямо разрешил «Давай выкатим релиз. Выполняй». Target806ab49464c24a04a063a1071f1e7589179fe265, CI46414859625 success (verify+windows). Согласие на релиз есть, повторно спрашивать не нужно; main/merge/Google/SSHнастройки не разрешены.
