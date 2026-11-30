@@ -32,7 +32,7 @@ class Element {
   dataset = {};
   children = [];
   handlers = {};
-  elements = {email:{value:''}, password:{value:''}};
+  elements = {email:{value:''}, password:{value:''}, remember:{checked:false}};
 
   addEventListener(type, handler) { this.handlers[type] = handler; }
   fire(type, submitter = this) {

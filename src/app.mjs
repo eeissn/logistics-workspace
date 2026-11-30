@@ -1,3 +1,4 @@
+import { monthlyMarginTsv } from './report-clipboard.mjs';
 import './style.css';
 import { updates } from './updates.mjs';
 import { mountCalculator } from './calculator.mjs';
@@ -1875,6 +1876,8 @@ function signInScreen(message = '') {
   clearLedgerPreview();
   $('etrn-form').reset();
   $('report-preview').replaceChildren();
+  $('report-copy-text').value = '';
+  $('report-copy-status').textContent = '';
   $('review-card').replaceChildren();
   $('points').replaceChildren();
   $('contacts').replaceChildren();
@@ -1996,7 +1999,7 @@ $('sign-in-form').addEventListener('submit', async event => {
   button.disabled = true;
   $('sign-in-error').textContent = '';
   try {
-    const account = await auth.login(login.elements.email.value.trim(), login.elements.password.value);
+    const account = await auth.login(login.elements.email.value.trim(), login.elements.password.value, login.elements.remember.checked);
     if (generation !== accountGeneration) return;
     login.reset();
     button.disabled = false;
@@ -2473,6 +2476,9 @@ function refreshReport() {
   const {rows,total} = reportData();
   const unknown = rows.filter(order => orderMargin(order) === null).length;
   const summary = $('report-preview');
+  $('report-copy-text').value = monthlyMarginTsv(orders, $('report-month').value);
+  $('report-copy').disabled = rows.length === 0;
+  $('report-copy-status').textContent = '';
   summary.replaceChildren(node('h3', money(total)),
     node('p', `Заявок: ${rows.length}. Без суммы маржи: ${unknown}.`),
     node('p', 'Период определяется по дате заявки. Маржа учитывается по всем заявкам, включая срывы; при отсутствии данных сумма не придумывается.', 'quiet'));
@@ -2483,6 +2489,23 @@ $('report').addEventListener('click', () => {
   $('report-dialog').showModal();
 });
 $('report-month').addEventListener('input', refreshReport);
+$('report-copy').addEventListener('click', async () => {
+  const field = $('report-copy-text');
+  const text = field.value;
+  if (!text) return;
+  const generation = accountGeneration;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (generation === accountGeneration && field.value === text) {
+      $('report-copy-status').textContent = 'Скопировано. Вставьте в Excel: номер слева, маржа справа.';
+    }
+  } catch {
+    if (generation !== accountGeneration || field.value !== text) return;
+    field.focus();
+    field.select();
+    $('report-copy-status').textContent = 'Буфер обмена недоступен. Текст выделен — скопируйте вручную.';
+  }
+});
 $('report-form').addEventListener('submit', event => {
   event.preventDefault();
   const month = $('report-month').value;

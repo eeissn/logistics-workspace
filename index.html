@@ -17,6 +17,7 @@
     <h1>Logistics Workspace</h1>
     <label>Почта<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
     <label>Пароль<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+    <label class="check"><input type="checkbox" name="remember">Оставаться в системе 30 дней на этом устройстве</label>
     <button class="primary" type="submit">Войти</button>
     <p id="sign-in-error" role="alert"></p>
   </form>
@@ -465,6 +466,9 @@
     <header class="dialog-head"><h2 id="report-title">Маржа за месяц</h2><button type="button" data-close aria-label="Закрыть">×</button></header>
     <label>Календарный месяц<input id="report-month" type="month" pattern="[0-9]{4}-[0-9]{2}" placeholder="ГГГГ-ММ" required></label>
     <div id="report-preview"></div>
+    <label>Номер заявки и маржа — две колонки для Excel<textarea id="report-copy-text" rows="6" readonly spellcheck="false"></textarea></label>
+    <button type="button" id="report-copy">Копировать номера и маржу</button>
+    <p id="report-copy-status" class="quiet" role="status"></p>
     <footer class="dialog-foot"><button class="primary" type="submit">Печать / сохранить PDF</button></footer>
   </form>
 </dialog>

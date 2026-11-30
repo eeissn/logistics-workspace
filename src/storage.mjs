@@ -128,13 +128,13 @@ export const auth = {
     this.clear();
     return inSession(() => request('me'), result => account = result);
   },
-  login(email, password) {
+  login(email, password, remember = false) {
     this.clear();
     return changeCookie(async () => {
       const previous = unconfirmedLogin;
       unconfirmedLogin = true;
       try {
-        return await request('login', 'POST', {email, password});
+        return await request('login', 'POST', {email, password, remember});
       } catch (error) {
         // An HTTP error from login does not set a session cookie.
         if (error.status) unconfirmedLogin = previous;

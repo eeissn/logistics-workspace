@@ -1260,6 +1260,11 @@ def main(focus=None):
                     sleep(0.2)
             with sync_playwright() as playwright:
                 from backend.order_actions_browser import run as order_actions
+                from backend.palette_session_report_smoke import run as palette_session_report
+                if focus == 'palette-session-report':
+                    palette_session_report(playwright.chromium, origin, password=PASSWORD)
+                    palette_session_report(playwright.webkit, origin, True, password=PASSWORD)
+                    return
                 if focus == "order-actions":
                     order_actions(playwright.chromium, origin)
                     order_actions(playwright.webkit, origin, True)
@@ -1280,6 +1285,8 @@ def main(focus=None):
                     {**playwright.devices["iPhone 13"], "viewport": {"width": 393, "height": 852}})
                 order_actions(playwright.chromium, origin)
                 order_actions(playwright.webkit, origin, True)
+                palette_session_report(playwright.chromium, origin, password=PASSWORD)
+                palette_session_report(playwright.webkit, origin, True, password=PASSWORD)
                 password_change_browser(playwright.chromium, origin, "first")
                 password_change_browser(playwright.webkit, origin, "second", True,
                                        {**playwright.devices["iPhone 13"], "viewport": {"width": 393, "height": 852}})
@@ -1292,4 +1299,4 @@ if __name__ == "__main__":
     if len(sys.argv) == 3:
         serve(Path(sys.argv[1]), int(sys.argv[2]))
     else:
-        main("order-actions" if "--order-actions" in sys.argv else "saved-views" if "--saved-views" in sys.argv else None)
+        main("palette-session-report" if "--palette-session-report" in sys.argv else "order-actions" if "--order-actions" in sys.argv else "saved-views" if "--saved-views" in sys.argv else None)

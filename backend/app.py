@@ -22,6 +22,7 @@ from backend.saved_views import verify_saved_views_schema, SAVED_VIEWS_SCHEMA, r
 
 COOKIE = "__Host-logistics"
 SESSION_AGE = 12 * 3600
+REMEMBER_SESSION_AGE = 30 * 24 * 3600
 MAX_BODY = 4 * 1024 * 1024
 SCHEMA = (
     "CREATE TABLE IF NOT EXISTS users (email TEXT PRIMARY KEY, salt BLOB NOT NULL, password BLOB NOT NULL)",
@@ -318,6 +319,9 @@ def create_app(path, origin, sheet_preview=None):
         check_origin(request)
         data = await read_json(request, 4096)
         email, password = data.get("email"), data.get("password")
+        remember = data.get("remember", False)
+        if type(remember) is not bool:
+            raise HTTPException(422, "Invalid remember option")
         if not valid_email(email) or not isinstance(password, str) or not 1 <= len(password) <= 256:
             raise HTTPException(422, "Invalid credentials")
         if any(0xD800 <= ord(char) <= 0xDFFF for char in email + password):
@@ -325,13 +329,14 @@ def create_app(path, origin, sheet_preview=None):
         email = await run_in_threadpool(authenticate, email.strip().lower(), password, request.client.host)
         token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
         now = int(time.time())
+        lifetime = REMEMBER_SESSION_AGE if remember else SESSION_AGE
         with database(path, write=True) as db:
             db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
             previous = request.cookies.get(COOKIE, "")
             if len(previous) == 43 and previous.isascii():
                 db.execute("DELETE FROM sessions WHERE token=?", (token_hash(previous),))
-            db.execute("INSERT INTO sessions VALUES (?, ?, ?, ?)", (token_hash(token), email, csrf, now + SESSION_AGE))
-        response.set_cookie(COOKIE, token, max_age=SESSION_AGE, secure=True, httponly=True, samesite="strict", path="/")
+            db.execute("INSERT INTO sessions VALUES (?, ?, ?, ?)", (token_hash(token), email, csrf, now + lifetime))
+        response.set_cookie(COOKIE, token, max_age=lifetime, secure=True, httponly=True, samesite="strict", path="/")
         return {"email": email, "csrf": csrf}
 
     @app.get("/api/me")
